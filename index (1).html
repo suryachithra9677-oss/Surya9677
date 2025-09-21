@@ -1,0 +1,160 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit World 🍎🍌🍇</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #ffe5b4, #fff);
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffcc70;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #d94f00;
+        }
+        #searchBar {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            border: 2px solid #ff9900;
+            border-radius: 5px;
+        }
+        .fruit-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .fruit-card {
+            border: 2px solid #ffa500;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #fff8dc;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .fruit-card:hover {
+            transform: scale(1.05);
+        }
+        .fruit-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+        .quiz-section {
+            margin-top: 50px;
+            background-color: #e0ffe0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .quiz-section h2 {
+            color: green;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #32cd32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #228b22;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to Fruit World! 🍓🍉🍍</h1>
+        <p>Learn about your favorite fruits and test your knowledge!</p>
+    </header>
+
+    <input type="text" id="searchBar" onkeyup="filterFruits()" placeholder="Search for a fruit...">
+
+    <div class="fruit-container" id="fruitContainer">
+        <!-- Fruit Cards -->
+        <div class="fruit-card" data-name="apple">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg" alt="Apple">
+            <h3>Apple</h3>
+            <p>Apples are nutritious and delicious. Great source of fiber and vitamin C.</p>
+        </div>
+
+        <div class="fruit-card" data-name="banana">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg" alt="Banana">
+            <h3>Banana</h3>
+            <p>Bananas are energy boosters and rich in potassium.</p>
+        </div>
+
+        <div class="fruit-card" data-name="mango">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg" alt="Mango">
+            <h3>Mango</h3>
+            <p>Mangoes are sweet tropical fruits known as the "king of fruits".</p>
+        </div>
+
+        <div class="fruit-card" data-name="grapes">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Table_grapes_on_white.jpg" alt="Grapes">
+            <h3>Grapes</h3>
+            <p>Grapes come in bunches and are packed with antioxidants.</p>
+        </div>
+
+        <div class="fruit-card" data-name="orange">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg" alt="Orange">
+            <h3>Orange</h3>
+            <p>Oranges are juicy, citrus fruits full of vitamin C.</p>
+        </div>
+
+        <div class="fruit-card" data-name="strawberry">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg" alt="Strawberry">
+            <h3>Strawberry</h3>
+            <p>Strawberries are red, heart-shaped fruits that are loved worldwide.</p>
+        </div>
+
+        <div class="fruit-card" data-name="pineapple">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Pineapple_and_cross_section.jpg" alt="Pineapple">
+            <h3>Pineapple</h3>
+            <p>Pineapples are tropical and tangy-sweet with spiky skins.</p>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <h2>🍇 Fruit Quiz Time!</h2>
+        <p>Which fruit is known as the "King of Fruits"?</p>
+        <button onclick="checkAnswer('apple')">Apple</button>
+        <button onclick="checkAnswer('mango')">Mango</button>
+        <button onclick="checkAnswer('banana')">Banana</button>
+        <p id="quizResult"></p>
+    </div>
+
+    <script>
+        function filterFruits() {
+            const input = document.getElementById("searchBar").value.toLowerCase();
+            const cards = document.getElementsByClassName("fruit-card");
+
+            for (let card of cards) {
+                const name = card.getAttribute("data-name");
+                card.style.display = name.includes(input) ? "block" : "none";
+            }
+        }
+
+        function checkAnswer(answer) {
+            const result = document.getElementById("quizResult");
+            if (answer === 'mango') {
+                result.innerHTML = "✅ Correct! Mango is the King of Fruits.";
+                result.style.color = "green";
+            } else {
+                result.innerHTML = "❌ Oops! Try again.";
+                result.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
